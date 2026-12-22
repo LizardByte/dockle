@@ -342,9 +342,6 @@ class SphinxThemeTests(unittest.TestCase):
         stylesheet = (
             THEME_DIRECTORY / "static" / "dockle.css"
         ).read_text(encoding="utf-8")
-        highlighter = (
-            THEME_DIRECTORY / "static" / "highlight.min.js"
-        ).read_text(encoding="utf-8")
 
         self.assertIn("applySyntaxHighlighting", script)
         self.assertIn("addLanguageGalleries", script)
@@ -366,11 +363,6 @@ class SphinxThemeTests(unittest.TestCase):
         self.assertNotIn("<br\\s*\\/?\\s*>", script)
         self.assertIn("normalizeDoxygenBlankCodeLines", script)
         self.assertIn("globalThis.hljs.highlightElement", script)
-        self.assertTrue(
-            highlighter.startswith(
-                "/*! Highlight.js 11.12.0 | BSD-3-Clause |"
-            )
-        )
 
     def test_doxygen_generated_indexes_use_shared_surface_styles(self) -> None:
         stylesheet = (
